@@ -1,0 +1,718 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>PURE SARA · e-sports guild</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+
+    <!-- External CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="live-bg">
+        <div class="orb"></div>
+        <div class="orb"></div>
+        <div class="orb"></div>
+        <div class="orb"></div>
+        <div class="orb"></div>
+    </div>
+
+
+    <!-- NAVBAR --
+    <nav class="navbar">
+        <div class="logo">PURE SARA <span>#free fire</span></div>
+        <div class="nav-links">
+            <a href="#home">Home</a>
+            <a href="#about">About</a>
+            <a href="#guild">Guild</a>
+            <a href="#stream">Stream</a>
+            <a href="#sponsors">Sponsors</a>
+            <a href="#contact">Contact</a>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <div class="hero-text">
+                <div class="small-title">⚡ PRIME ESPORTS ATHLETE</div>
+                <h1>
+                    PURE SARA
+                    <span>sumaiya ahmed</span>
+                </h1>
+                <div class="hero-desc">
+                    <i class="fas fa-skull"></i>
+                    aggressive & smart playstyle · fragger · tactical genius
+                </div>
+
+                <div class="hero-actions">
+                    <a href="#contact" class="btn-primary">
+                        <i class="fas fa-bolt"></i> JOIN CREW
+                    </a>
+                    <a href="#stream" class="btn-outline">
+                        <i class="fab fa-twitch"></i> WATCH LIVE
+                    </a>
+                </div>
+            </div>
+
+            <div class="hero-badge">
+                <div class="badge-card">
+                    <h2 id="gameId"></h2>
+                    <p></p>
+
+                    <button class="twitch-badge" onclick="copyID(this,'695892751')">
+                        <i class="fab fa-twitch"></i>
+                        <span class="badge-text">Game ID Code</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- (Keep ALL your remaining sections exactly the same as before) -->
+    <section id="about" class="section">
+        <h2 class="section-title">ABOUT PURE SARA</h2>
+        <div class="about-container">
+            <div class="about-text">
+                <h3>Sumaiya Ahmed <span style="color:#b17aff;">#PURE SARA</span></h3>
+                <p class="tagline"><i class="fas fa-gamepad"></i> 20+ yo · professional gamer · 7+ years comp</p>
+                <p>Known in the arena as <strong>PURE SARA</strong>, Sumaiya combines lightning reflexes with
+                    cold-blooded strategy. Her aggressive entry lody leaves room for the team to clean up, but her
+                    true strength is reading opponents like a book — smart, unpredictable and always one step ahead.</p>
+                <div class="personality">
+                    <span class="pill"><i class="fas fa-bolt"></i> hyper aggressive</span>
+                    <span class="pill"><i class="fas fa-chess-queen"></i> smart rotations</span>
+                    <span class="pill"><i class="fas fa-eye"></i> 340° awareness</span>
+                    <span class="pill"><i class="fas fa-rocket"></i> clutch factor</span>
+                </div>
+                <p>Currently representing <strong>free fire</strong> and competing at the highest level in game ,
+                    Apex and Warzone. She's not just a player — she's a one-person meta shift.</p>
+            </div>
+            <!-- About Stats replaced with square image -->
+            <div class="about-stats">
+                <div class="stat-square-img">
+                    <img src="tt.png" alt="PURE SARA stats graphic">
+                </div>
+            </div>
+
+            <!-- style for square image container (replaces previous stat styles) -->
+            <style>
+                .about-stats {
+                    flex: 1 1 200px;
+                    background: #0e0b16;
+                    border-radius: 30px;
+                    padding: 1.5rem;
+                    border: 1px solid #3a2b50;
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                }
+
+
+
+                .stat-square-img img {
+                    width: 100%;
+                    height: 100%;
+                    object-fit: cover;
+                    display: block;
+                }
+            </style>
+        </div>
+    </section>
+
+    <!-- ========== NEW GUILD SECTION (replaces achievements & stats) ========== -->
+    <section id="guild" class="section">
+        <h2 class="section-title">⚔️ PURE PO!SON -GUILD</h2>
+        <div class="guild-container">
+
+            <!-- Guild leaders (1.5 pictures + bios)  - actually we show two leaders but with strong visual = two full cards, that's "one and a half" concept is stylistic, we include two full but one has a bit more emphasis? We'll create two, both full but the first is 'main leader' slightly larger feel. -->
+            <div class="leaders-row">
+                <div class="leader-card" style="flex: 1.5 1 300px; max-width: 380px;">
+                    <!-- slightly larger = main leader -->
+                    <div class="leader-img">
+                        <!-- image tag inside circle -->
+                        <img src="sumu.png" alt="PURE SARA">
+                    </div>
+                    <h4>「PUREㅤSARA」</h4>
+                    <div class="role">GUILD LEADER · FOUNDER</div>
+                    <p>Visionary & master strategist. 8 yrs in competitive fps, created Vortex gaming. Known for 3600 IQ
+                        macro calls.</p>
+                    <button class="copy-id-btn" onclick="copyGeneric(this, '695892751')"><i class="far fa-copy"></i>
+                        <span>ID: 695892751</span></button>
+                </div>
+            </div>
+            <div class="leaders-row">
+                <div class="leader-card" style="flex: 1.5 1 300px; max-width: 380px;">
+                    <!-- slightly larger = main leader -->
+                    <div class="leader-img">
+                        <!-- image tag inside circle -->
+                        <img src="tare.png" alt="PURE SARA">
+                    </div>
+                    <h4>「PUREㅤER3N」</h4>
+                    <div class="role">CO-LEADER · IGL</div>
+                    <p>In-game leader with ice veins. Clutch factor 99%. Leads the squad to victory in every major.</p>
+                    <button class="copy-id-btn" onclick="copyGeneric(this, '1812316784')"><i class="far fa-copy"></i>
+                        <span>ID: 1812316784</span></button>
+                </div>
+            </div>
+
+            <!-- include the button styles & copy function if not already present -->
+            <style>
+                .leader-card {
+                    background: #13101b;
+                    border: 1px solid #4e2d78;
+                    border-radius: 30px;
+                    padding: 1.8rem 1.2rem;
+                    text-align: center;
+                    transition: 0.3s;
+                }
+
+                .leader-card:hover {
+                    border-color: #b77aff;
+                    box-shadow: 0 0 25px #944dff;
+                }
+
+                .leader-img {
+                    width: 110px;
+                    height: 110px;
+                    border-radius: 50%;
+                    background: linear-gradient(145deg, #2b1d3f, #0f0b1a);
+                    margin: 0 auto 1rem;
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    border: 3px solid #a25eff;
+                    overflow: hidden;
+                    /* ensures image stays inside circle */
+                }
+
+                .leader-img img {
+                    width: 100%;
+                    height: 100%;
+                    object-fit: cover;
+                    display: block;
+                }
+
+                .copy-id-btn {
+                    background: #262035;
+                    border: 1px solid #7d50b5;
+                    color: #d3b9ff;
+                    padding: 8px 15px;
+                    border-radius: 40px;
+                    font-size: 0.8rem;
+                    margin-top: 12px;
+                    cursor: pointer;
+                    display: inline-flex;
+                    align-items: center;
+                    gap: 6px;
+                    transition: 0.2s;
+                }
+
+                .copy-id-btn.copied {
+                    background: #7b2eda;
+                    color: white;
+                }
+            </style>
+
+            <script>
+                function copyGeneric(button, textToCopy) {
+                    navigator.clipboard.writeText(textToCopy).then(() => {
+                        button.classList.add('copied');
+                        const originalHTML = button.innerHTML;
+                        const textSpan = button.querySelector('span');
+                        if (textSpan) {
+                            const originalText = textSpan.innerText;
+                            textSpan.innerText = 'Copied!';
+                            setTimeout(() => {
+                                textSpan.innerText = originalText;
+                                button.classList.remove('copied');
+                            }, 1500);
+                        } else {
+                            button.innerText = 'Copied!';
+                            setTimeout(() => {
+                                button.innerHTML = originalHTML;
+                                button.classList.remove('copied');
+                            }, 1500);
+                        }
+                    }).catch(() => alert('copy failed'));
+                }
+            </script>
+            <!--<div class="leader-card">
+                <div class="leader-img">
+                    <i class="fas fa-chess-queen"></i>
+                </div>
+                <h4>「PUREㅤER3N」</h4>
+                <div class="role">CO-LEADER · IGL</div>
+                <p>In-game leader with ice veins. Clutch factor 99%. Leads the squad to victory in every major.</p>
+                <button class="copy-id-btn" onclick="copyGeneric(this, 'RAVEN#8231')"><i class="far fa-copy"></i>
+                    <span>ID: 1812316784</span></button>
+            </div>-->
+        </div>
+
+        <!-- Three officers with image tags inside circles -->
+        <h3 style="color: #dbb7ff; margin-bottom: 1rem;">✧ Guild Officers ✧</h3>
+        <div class="officers-grid">
+            <div class="officer-card">
+                <div class="officer-img">
+                    <!-- image tag inside circle for HASIB -->
+                    <img src="hasib.png" alt="PURE HASIB">
+                </div>
+                <h5>「PUREㅤHASIB」</h5>
+                <div class="officer-role">Tournament manager</div>
+                <button class="copy-id-btn" onclick="copyGeneric(this, '1689469966')"
+                    style="margin-top:8px; padding:5px 10px;"><i class="far fa-copy"></i> ID: 1689469966</button>
+            </div>
+            <div class="officer-card">
+                <div class="officer-img">
+                    <!-- image tag inside circle for EMON -->
+                    <img src="feru.png" alt="PURE EMON">
+                </div>
+                <h5>「PUREㅤEMON」</h5>
+                <div class="officer-role">Recruitment officer</div>
+                <button class="copy-id-btn" onclick="copyGeneric(this, '1296058119')"
+                    style="margin-top:8px; padding:5px 10px;"><i class="far fa-copy"></i> ID: 1296058119</button>
+            </div>
+            <div class="officer-card">
+                <div class="officer-img">
+                    <!-- image tag inside circle for MIYAD -->
+                    <img src="miyad.png" alt="PURE MIYAD">
+                </div>
+                <h5>「PUREㅤMIYAD」</h5>
+                <div class="officer-role">Content lead</div>
+                <button class="copy-id-btn" onclick="copyGeneric(this, '517699416')"
+                    style="margin-top:8px; padding:5px 10px;"><i class="far fa-copy"></i> ID: 517699416</button>
+            </div>
+        </div>
+
+        <h3 style="color: #dbb7ff; margin-bottom: 1rem;">✧ Loyal Member ✧</h3>
+        <div class="officers-grid">
+            <div class="officer-card">
+                <div class="officer-img">
+                    <!-- image tag inside circle for HASIB -->
+                    <img src="nazmul.png" alt="PURE NAZMUL">
+                </div>
+                <h5>「PUREㅤRUSHER」</h5>
+                <div class="officer-role"></div>
+                <button class="copy-id-btn" onclick="copyGeneric(this, '1725672698')"
+                    style="margin-top:8px; padding:5px 10px;"><i class="far fa-copy"></i> ID: 1725672698</button>
+            </div>
+            <div class="officer-card">
+                <div class="officer-img">
+                    <!-- image tag inside circle for EMON -->
+                    <img src="oni.png" alt="PURE EMON">
+                </div>
+                <h5>「PUREㅤNEMES!S」</h5>
+                <div class="officer-role"></div>
+                <button class="copy-id-btn" onclick="copyGeneric(this, '2308885808')"
+                    style="margin-top:8px; padding:5px 10px;"><i class="far fa-copy"></i> ID: 2308885808</button>
+            </div>
+            <div class="officer-card">
+                <div class="officer-img">
+                    <!-- image tag inside circle for MIYAD -->
+                    <img src="ya.png" alt="PURE MIYAD">
+                </div>
+                <h5>「PUREㅤYAM!M」</h5>
+                <div class="officer-role"></div>
+                <button class="copy-id-btn" onclick="copyGeneric(this, '2426351276')"
+                    style="margin-top:8px; padding:5px 10px;"><i class="far fa-copy"></i> ID: 2426351276</button>
+            </div>
+        </div>
+
+        <!-- required styles for officer cards with image tags -->
+        <style>
+            .officers-grid {
+                display: grid;
+                grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+                gap: 1.5rem;
+                margin-top: 1rem;
+            }
+
+            .officer-card {
+                background: #181225;
+                border: 1px solid #5b3d83;
+                border-radius: 25px;
+                padding: 1.8rem 1rem;
+                text-align: center;
+                transition: 0.2s;
+            }
+
+            .officer-card:hover {
+                border-color: #bb87ff;
+                background: #221c30;
+            }
+
+            .officer-img {
+                width: 90px;
+                height: 90px;
+                border-radius: 50%;
+                background: #1d142e;
+                border: 2px solid #a970ff;
+                margin: 0 auto 1rem;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                overflow: hidden;
+                /* keeps image inside circle */
+            }
+
+            .officer-img img {
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+                /* ensures image fills circle without distortion */
+                display: block;
+            }
+
+            .officer-card h5 {
+                font-size: 1.4rem;
+                color: white;
+                margin-bottom: 0.3rem;
+            }
+
+            .officer-role {
+                color: #b07cd9;
+                font-weight: 500;
+                margin-bottom: 0.8rem;
+            }
+
+            .copy-id-btn {
+                background: #262035;
+                border: 1px solid #7d50b5;
+                color: #d3b9ff;
+                padding: 8px 15px;
+                border-radius: 40px;
+                font-size: 0.8rem;
+                cursor: pointer;
+                display: inline-flex;
+                align-items: center;
+                gap: 6px;
+                transition: 0.2s;
+            }
+
+            .copy-id-btn.copied {
+                background: #7b2eda;
+                color: white;
+            }
+        </style>
+
+        <!-- copy function (unchanged) -->
+        <script>
+            function copyGeneric(button, textToCopy) {
+                navigator.clipboard.writeText(textToCopy).then(() => {
+                    button.classList.add('copied');
+                    const originalHTML = button.innerHTML;
+                    const textSpan = button.querySelector('span');
+                    if (textSpan) {
+                        const originalText = textSpan.innerText;
+                        textSpan.innerText = 'Copied!';
+                        setTimeout(() => {
+                            textSpan.innerText = originalText;
+                            button.classList.remove('copied');
+                        }, 1500);
+                    } else {
+                        const originalText = button.innerText;
+                        button.innerText = 'Copied!';
+                        setTimeout(() => {
+                            button.innerHTML = originalHTML;
+                            button.classList.remove('copied');
+                        }, 1500);
+                    }
+                }).catch(() => alert('copy failed'));
+            }
+        </script>
+        </div>
+
+        <!-- Member list -->
+        <div class="member-list-section">
+            <h3><i class="fas fa-list-ul"></i> GUILD MEMBERS (active roster)</h3>
+            <div class="member-grid">
+                <div class="member-item"><i class="fas fa-user"></i> YAM!N <button class="copy-mini"
+                        onclick="copyGeneric(this, '2426351276')"><i class="far fa-copy"></i></button></div>
+                <div class="member-item"><i class="fas fa-user"></i> DELTA <button class="copy-mini"
+                        onclick="copyGeneric(this, '5095874605')"><i class="far fa-copy"></i></button></div>
+                <div class="member-item"><i class="fas fa-user"></i> NAZMUL <button class="copy-mini"
+                        onclick="copyGeneric(this, '1725672698')"><i class="far fa-copy"></i></button></div>
+                <div class="member-item"><i class="fas fa-user"></i> NEMES!S <button class="copy-mini"
+                        onclick="copyGeneric(this, '2308885808')"><i class="far fa-copy"></i></button></div>
+                <div class="member-item"><i class="fas fa-user"></i> MAH! <button class="copy-mini"
+                        onclick="copyGeneric(this, '2404839155')"><i class="far fa-copy"></i></button></div>
+                <div class="member-item"><i class="fas fa-user"></i> SHOJ!B <button class="copy-mini"
+                        onclick="copyGeneric(this, '2477145131')"><i class="far fa-copy"></i></button></div>
+                <div class="member-item"><i class="fas fa-user"></i> IRFAN <button class="copy-mini"
+                        onclick="copyGeneric(this, '2517129452')"><i class="far fa-copy"></i></button></div>
+                <div class="member-item"><i class="fas fa-user"></i> TAM!M <button class="copy-mini"
+                        onclick="copyGeneric(this, '51266296626')"><i class="far fa-copy"></i></button></div>
+                <div class="member-item"><i class="fas fa-user"></i> SHAJIDUL <button class="copy-mini"
+                        onclick="copyGeneric(this, '8217909777')"><i class="far fa-copy"></i></button></div>
+                <div class="member-item"><i class="fas fa-user"></i> SHAWON <button class="copy-mini"
+                        onclick="copyGeneric(this, '1816987862')"><i class="far fa-copy"></i></button></div>
+                <div class="member-item"><i class="fas fa-user"></i> AD! <button class="copy-mini"
+                        onclick="copyGeneric(this, '1728684477')"><i class="far fa-copy"></i></button></div>
+                <div class="member-item"><i class="fas fa-user"></i> RAF! <button class="copy-mini"
+                        onclick="copyGeneric(this, '2101083369')"><i class="far fa-copy"></i></button></div>
+            </div>
+            <p style="margin-top: 2rem; color: #a98ecb; text-align: right; font-style: italic;">+ 20 affiliate
+                members</p>
+        </div>
+        </div>
+    </section>
+    <!-- ===== GALLERY SECTION with IMG tags ===== -->
+    <section id="gallery" class="section">
+        <h2 class="section-title">📸 GALLERY · live moments</h2>
+
+        <!-- filter buttons 
+        <div class="gallery-filter">
+            <button class="filter-btn active" data-filter="all">ALL</button>
+            <button class="filter-btn" data-filter="tournament">TOURNAMENTS</button>
+            <button class="filter-btn" data-filter="stream">STREAM</button>
+            <button class="filter-btn" data-filter="behind">BEHIND SCENES</button>
+        </div>-->
+
+        <!-- gallery grid with actual img tags -->
+        <div class="gallery-grid">
+            <!-- item 1 (tournament) -->
+            <div class="gallery-item" data-category="tournament">
+                <img src="01.png" alt="VCT 2025 tournament">
+                    alt="VCT 2025 tournament">
+                <div class="gallery-caption">VCT finals – MVP pose</div>
+            </div>
+
+            <!-- item 2 (stream) -->
+            <div class="gallery-item" data-category="stream">
+                <img src="02.png" alt="24h stream subathon">
+                <div class="gallery-caption">Subathon 2025 · facecam</div>
+            </div>
+
+            <!-- item 3 (behind) -->
+            <div class="gallery-item" data-category="behind">
+                <img src="03.png" alt="practice room">
+                <div class="gallery-caption">prep for Redbull Instalock</div>
+            </div>
+
+            <!-- item 4 (tournament) -->
+            <div class="gallery-item" data-category="tournament">
+                <img src="04.png" alt="ALGS stage">
+                <div class="gallery-caption">APAC North 2nd place</div>
+            </div>
+
+            <!-- item 5 (stream) -->
+            <div class="gallery-item" data-category="stream">
+                <img src="05.png" alt="duo with TenZ">
+                <div class="gallery-caption">fun round – stream highlight</div>
+            </div>
+
+            <!-- item 6 (behind) -->
+            <div class="gallery-item" data-category="behind">
+                <img src="06.png" alt="team Vortex bootcamp">
+                <div class="gallery-caption">bootcamp 2025</div>
+            </div>
+
+            <!-- item 7 (tournament) -->
+            <div class="gallery-item" data-category="tournament">
+                <img src="07.png" alt="1v4 clutch moment">
+                <div class="gallery-caption">Game Changers playoff</div>
+            </div>
+
+            <!-- item 8 (stream) -->
+            <div class="gallery-item" data-category="stream">
+                <img src="08.png" alt="Halloween stream special">
+                <div class="gallery-caption">special costume</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Required CSS for gallery with images (add to your existing gallery styles) -->
+    <style>
+        /* These styles ensure images display properly in your gallery */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 1.8rem;
+        }
+
+        .gallery-item {
+            border-radius: 30px;
+            overflow: hidden;
+            background: #141025;
+            border: 1px solid #4b316e;
+            transition: 0.4s ease;
+            aspect-ratio: 4 / 3;
+            position: relative;
+            box-shadow: 0 10px 20px #00000080;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: 0.3s;
+            filter: brightness(0.85);
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.06);
+            filter: brightness(1) drop-shadow(0 0 15px #c08aff);
+        }
+
+        .gallery-caption {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(transparent, #0f0b1ae0);
+            color: white;
+            padding: 2rem 1rem 1rem;
+            font-weight: 600;
+            backdrop-filter: blur(4px);
+            border-top: 1px solid #a25eff60;
+            transform: translateY(100%);
+            transition: transform 0.3s ease;
+        }
+
+        .gallery-item:hover .gallery-caption {
+            transform: translateY(0);
+        }
+
+        /* Filter button styles */
+        .gallery-filter {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 3rem;
+        }
+
+        .filter-btn {
+            background: transparent;
+            border: 1px solid #5d4085;
+            color: #d2bcff;
+            padding: 0.7rem 2rem;
+            border-radius: 40px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: 0.2s;
+            font-size: 1rem;
+        }
+
+        .filter-btn.active,
+        .filter-btn:hover {
+            background: #7b2eda;
+            border-color: #b77aff;
+            color: white;
+            box-shadow: 0 0 20px #a25eff;
+        }
+    </style>
+
+    <!-- JavaScript for filter functionality (add if not already present) -->
+    <script>
+        (function () {
+            const filterButtons = document.querySelectorAll('.filter-btn');
+            const galleryItems = document.querySelectorAll('.gallery-item');
+
+            filterButtons.forEach(button => {
+                button.addEventListener('click', function () {
+                    filterButtons.forEach(btn => btn.classList.remove('active'));
+                    this.classList.add('active');
+
+                    const filterValue = this.getAttribute('data-filter');
+
+                    galleryItems.forEach(item => {
+                        if (filterValue === 'all') {
+                            item.style.display = 'block';
+                        } else {
+                            const category = item.getAttribute('data-category');
+                            item.style.display = category === filterValue ? 'block' : 'none';
+                        }
+                    });
+                });
+            });
+        })();
+    </script>
+
+
+    <!-- LIVE STREAMING PLATFORMS (updated with Instagram, Facebook etc) -->
+    <section id="stream" class="section">
+        <h2 class="section-title">📺 STREAMING · go live</h2>
+        <div class="stream-grid">
+            <a href="https://www.instagram.com/ahmed_sara7x/" class="stream-item twitch">
+                <i class="fab fa-instagram"></i>
+                <span>Instagram</span>
+                <small>instagram.com/ahmed_sara7x</small>
+            </a>
+            <a href="#" class="stream-item youtube">
+                <i class="fab fa-youtube"></i>
+                <span>YouTube</span>
+                <small>/puresara live</small>
+            </a>
+            <a href="https://www.tiktok.com/@ahmed_sara7x?is_from_webapp=1&sender_device=pc" class="stream-item tiktok">
+                <i class="fab fa-tiktok"></i>
+                <span>TikTok</span>
+                <small>@ahmed_sara7</small>
+            </a>
+            <a href="https://www.facebook.com/sumaiya.ahmed.498554" class="stream-item kick">
+                <i class="fab fa-facebook"></i>
+                <span>Facebook</span>
+                <small>facebook.com/sumaiya.ahmed.498554</small>
+            </a>
+        </div>
+    </section>
+
+    <!-- SPONSORS / MEDIA 
+    <section id="sponsors" class="section">
+        <h2 class="section-title">🤝 SPONSORS & PARTNERS</h2>
+        <div class="sponsors">
+            <div class="sponsor-logo"><i class="fas fa-headset"></i> RAZER</div>
+            <div class="sponsor-logo"><i class="fas fa-energy"></i> GFUEL</div>
+            <div class="sponsor-logo"><i class="fas fa-laptop"></i> OMEN</div>
+            <div class="sponsor-logo"><i class="fas fa-chair"></i> SECRETLAB</div>
+            <div class="sponsor-logo"><i class="fas fa-bolt"></i> VORTEX</div>
+        </div>
+    </section>-->
+
+    <!-- CONTACT & MEDIA (with email) -->
+    <section id="contact" class="section">
+        <h2 class="section-title">📬 CONTACT / MEDIA</h2>
+        <div class="contact-flex">
+            <div class="social-links">
+                <a href="https://www.instagram.com/ahmed_sara7x/" class="social-link"><i class="fab fa-instagram"
+                        style="color:#cd8aff;"></i> @puresara</a>
+                <a href="#" class="social-link"><i class="fab fa-discord" style="color:#9f6eff;"></i>
+                    discord.gg/puresara</a>
+                <a href="#" class="social-link"><i class="fas fa-envelope" style="color:#be84ff;"></i>
+                    sara@vortex.gg</a>
+            </div>
+            <div class="contact-form">
+                <div class="input-group">
+                    <input type="text" class="input-field" placeholder="your name" style="flex:1;">
+                    <input type="email" class="input-field" placeholder="email" style="flex:1;">
+                </div>
+                <textarea class="input-field" rows="3" placeholder="business / media inquiry..."></textarea>
+                <button class="btn-full"><i class="fas fa-paper-plane"></i> send message</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- footer -->
+    <footer class="footer">
+        <p>© 2025 PURE SARA (Sumaiya Ahmed) · all rights reserved · since 2021</p>
+        <p style="margin-top:0.5rem; color:#8f79b0;"> Developed by · tarek Mahmud </p>
+    </footer>
+    <!-- ABOUT -->
+    <!-- GUILD -->
+    <!-- STREAM -->
+    <!-- SPONSORS -->
+    <!-- CONTACT -->
+    <!-- FOOTER -->
+
+    <!-- External JS -->
+    <script src="script.js"></script>
+
+</body>
+
+</html>

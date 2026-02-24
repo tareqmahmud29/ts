@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>minimal gallery · live moments</title>
+  <!-- Font Awesome 6 (free) for icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    /* reset base for section isolation – only styles that affect the section */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #0b0e12;
+      font-family: 'system-ui', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 2rem 1rem;
+    }
+
+    /* ---------- THE SECTION (only what you asked for) ---------- */
+    .section {
+      max-width: 1300px;
+      width: 100%;
+    }
+
+    .section-title {
+      color: #ebf5ff;
+      font-weight: 400;
+      font-size: 2rem;
+      letter-spacing: 1px;
+      margin-bottom: 2rem;
+      border-left: 4px solid #3ccfcf;
+      padding-left: 1.5rem;
+    }
+
+    /* filter bar — minimal, almost hidden */
+    .gallery-filter {
+      display: flex;
+      gap: 0.4rem;
+      margin-bottom: 2.5rem;
+      flex-wrap: wrap;
+      justify-content: flex-start;
+      border-bottom: 1px solid #1f2a33;
+      padding-bottom: 1rem;
+    }
+
+    .filter-btn {
+      background: transparent;
+      border: none;
+      color: #8ba0b8;
+      font-size: 0.9rem;
+      font-weight: 500;
+      padding: 0.5rem 1.2rem;
+      cursor: pointer;
+      transition: 0.15s;
+      letter-spacing: 0.5px;
+      border-radius: 40px;
+    }
+
+    .filter-btn:hover {
+      color: #d6ecff;
+      background: #1f2e3a;
+    }
+
+    .filter-btn.active {
+      background: #2a414f;
+      color: #c2f2ff;
+      box-shadow: 0 0 0 1px #3ccfcf66;
+    }
+
+    /* ----- GALLERY GRID transformed into BIG SLIDESHOW area ----- */
+    .gallery-grid {
+      position: relative;
+      width: 100%;
+      height: 70vh;            /* big area, 70% of viewport height */
+      min-height: 500px;
+      background: #070b0f;
+      border-radius: 28px;
+      overflow: hidden;
+      box-shadow: 0 20px 35px -5px #00000080;
+      margin-top: 1rem;
+      border: 1px solid #263845;
+    }
+
+    /* all items become absolutely positioned slides */
+    .gallery-item {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0;
+      transition: opacity 1.8s cubic-bezier(0.25, 0.1, 0.2, 1);
+      pointer-events: none;          /* so only active one is clickable */
+      display: flex;
+      flex-direction: column;
+    }
+
+    .gallery-item.active-slide {
+      opacity: 1;
+      pointer-events: auto;
+      z-index: 10;
+    }
+
+    /* placeholder image — now fills entire slide (big & dramatic) */
+    .placeholder-img {
+      width: 100%;
+      height: 100%;            /* take full height, caption overlays on bottom */
+      background-size: cover;
+      background-position: center 30%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3rem;
+      color: white;
+      text-shadow: 0 0 20px black;
+      position: relative;
+    }
+
+    /* individual backgrounds — each slide unique (big gaming vibe) */
+    .gallery-item[data-category="tournament"] .placeholder-img {
+      background-image: linear-gradient(0deg, #0f1a24, #2a3f55), url('https://picsum.photos/id/104/1400/800?seed=tourney1');
+      background-blend-mode: overlay;
+    }
+    .gallery-item[data-category="stream"] .placeholder-img {
+      background-image: linear-gradient(0deg, #1c1326, #3a2b4a), url('https://picsum.photos/id/177/1400/800?seed=streamlab');
+      background-blend-mode: soft-light;
+    }
+    .gallery-item[data-category="behind"] .placeholder-img {
+      background-image: linear-gradient(0deg, #1d2a1f, #2f4d3c), url('https://picsum.photos/id/106/1400/800?seed=bootcamp');
+      background-blend-mode: multiply;
+    }
+    /* additional variations to keep them distinct */
+    .gallery-item:nth-child(4) .placeholder-img {
+      background-image: linear-gradient(135deg, #20152b, #4e3869), url('https://picsum.photos/id/190/1400/800?seed=algs');
+    }
+    .gallery-item:nth-child(5) .placeholder-img {
+      background-image: linear-gradient(45deg, #122b30, #146b7a), url('https://picsum.photos/id/52/1400/800?seed=tenz');
+    }
+    .gallery-item:nth-child(6) .placeholder-img {
+      background-image: linear-gradient(145deg, #3e2c1a, #997f4c), url('https://picsum.photos/id/15/1400/800?seed=vortex');
+    }
+    .gallery-item:nth-child(7) .placeholder-img {
+      background-image: linear-gradient(225deg, #3b1f2b, #b1546b), url('https://picsum.photos/id/23/1400/800?seed=clutch');
+    }
+    .gallery-item:nth-child(8) .placeholder-img {
+      background-image: linear-gradient(0deg, #291748, #623ba0), url('https://picsum.photos/id/103/1400/800?seed=halloween');
+    }
+
+    .placeholder-img i {
+      background: rgba(0, 10, 20, 0.4);
+      padding: 1rem 2rem;
+      border-radius: 60px;
+      backdrop-filter: blur(4px);
+      font-size: 2rem;
+      border: 1px solid rgba(255,255,255,0.1);
+    }
+
+    /* caption overlay — at bottom, minimal */
+    .gallery-caption {
+      position: absolute;
+      bottom: 2rem;
+      left: 2rem;
+      background: rgba(8, 15, 22, 0.5);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      padding: 0.8rem 2rem;
+      border-radius: 60px;
+      color: #e1f2fc;
+      font-size: 1.1rem;
+      border: 1px solid #3a5a6a;
+      letter-spacing: 0.5px;
+      max-width: 70%;
+    }
+
+    .gallery-caption i {
+      margin-right: 8px;
+      color: #3ccfcf;
+    }
+
+    /* slide meta (dots & counter) — minimal, overlayed */
+    .slide-dots {
+      position: absolute;
+      bottom: 2rem;
+      right: 2rem;
+      z-index: 30;
+      display: flex;
+      gap: 12px;
+      background: rgba(0,0,0,0.3);
+      backdrop-filter: blur(4px);
+      padding: 0.6rem 1.2rem;
+      border-radius: 60px;
+      border: 1px solid #3a5f6b;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 20px;
+      background: #617e94;
+      transition: all 0.3s ease;
+      cursor: pointer;
+    }
+
+    .dot.active-dot {
+      background: #adf0ff;
+      box-shadow: 0 0 15px #0ff;
+      width: 28px;
+    }
+
+    /* tiny navigation arrows (barely visible, minimal) */
+    .slide-arrows {
+      position: absolute;
+      bottom: 2rem;
+      right: 9rem;
+      z-index: 35;
+      display: flex;
+      gap: 0.6rem;
+      opacity: 0.3;
+      transition: opacity 0.2s;
+    }
+    .slide-arrows:hover {
+      opacity: 1;
+    }
+    .arrow {
+      background: #1b2c38;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #ceecff;
+      border: 1px solid #2b5e73;
+      cursor: pointer;
+      font-size: 1.2rem;
+    }
+    .arrow:hover {
+      background: #2a4b5e;
+      border-color: #0ff;
+      color: #0ff;
+    }
+
+    /* category filter overlay — we keep filter interaction */
+    .filter-info {
+      position: absolute;
+      top: 1.5rem;
+      left: 1.5rem;
+      z-index: 40;
+      background: rgba(0, 0, 0, 0.4);
+      backdrop-filter: blur(4px);
+      padding: 0.4rem 1.2rem;
+      border-radius: 60px;
+      color: #b1e5ff;
+      font-size: 0.8rem;
+      border: 1px solid #2a4b5b;
+    }
+  </style>
+</head>
+<body>
+  <!-- ONLY THE SECTION YOU PROVIDED, transformed into minimal/big/slideshow -->
+  <section id="gallery" class="section">
+    
+    <h2 class="section-title">📸 GALLERY · live moments</h2>
+    
+    <!-- filter buttons (functional: filter slides by category) -->
+    <div class="gallery-filter">
+      <button class="filter-btn active" data-filter="all">ALL</button>
+      <button class="filter-btn" data-filter="tournament">TOURNAMENTS</button>
+      <button class="filter-btn" data-filter="stream">STREAM</button>
+      <button class="filter-btn" data-filter="behind">BEHIND SCENES</button>
+    </div>
+    
+    <!-- gallery grid (now slideshow with all items as slides) -->
+    <div class="gallery-grid" id="galleryGrid">
+      <!-- item 1 (tournament) -->
+      <div class="gallery-item" data-category="tournament">
+        <div class="placeholder-img"><i class="fas fa-trophy"></i> VCT 2025</div>
+        <div class="gallery-caption"><i class="fas fa-location-dot"></i> VCT finals – MVP pose</div>
+      </div>
+      <!-- item 2 (stream) -->
+      <div class="gallery-item" data-category="stream">
+        <div class="placeholder-img"><i class="fab fa-twitch"></i> 24h stream</div>
+        <div class="gallery-caption"><i class="fas fa-clock"></i> Subathon 2025 · facecam</div>
+      </div>
+      <!-- item 3 (behind) -->
+      <div class="gallery-item" data-category="behind">
+        <div class="placeholder-img"><i class="fas fa-camera"></i> practice room</div>
+        <div class="gallery-caption"><i class="fas fa-map-pin"></i> prep for Redbull Instalock</div>
+      </div>
+      <!-- item 4 (tournament) -->
+      <div class="gallery-item" data-category="tournament">
+        <div class="placeholder-img"><i class="fas fa-medal"></i> ALGS stage</div>
+        <div class="gallery-caption"><i class="fas fa-flag"></i> APAC North 2nd place</div>
+      </div>
+      <!-- item 5 (stream) -->
+      <div class="gallery-item" data-category="stream">
+        <div class="placeholder-img"><i class="fas fa-headset"></i> duo with TenZ</div>
+        <div class="gallery-caption"><i class="fas fa-star"></i> fun round – stream highlight</div>
+      </div>
+      <!-- item 6 (behind) -->
+      <div class="gallery-item" data-category="behind">
+        <div class="placeholder-img"><i class="fas fa-users"></i> team Vortex</div>
+        <div class="gallery-caption"><i class="fas fa-campground"></i> bootcamp 2025</div>
+      </div>
+      <!-- item 7 (tournament) -->
+      <div class="gallery-item" data-category="tournament">
+        <div class="placeholder-img"><i class="fas fa-skull"></i> 1v4 clutch</div>
+        <div class="gallery-caption"><i class="fas fa-crosshairs"></i> Game Changers playoff</div>
+      </div>
+      <!-- item 8 (stream) -->
+      <div class="gallery-item" data-category="stream">
+        <div class="placeholder-img"><i class="fas fa-mask"></i> Halloween stream</div>
+        <div class="gallery-caption"><i class="fas fa-candy-cane"></i> special costume</div>
+      </div>
+
+      <!-- minimal overlay UI: dots + arrows + filter hint (purely inside grid) -->
+      <div class="slide-dots" id="slideDots"></div>
+      <div class="slide-arrows">
+        <div class="arrow" id="prevArrow"><i class="fas fa-chevron-left"></i></div>
+        <div class="arrow" id="nextArrow"><i class="fas fa-chevron-right"></i></div>
+      </div>
+      <div class="filter-info" id="currentFilterLabel">ALL</div>
+    </div>
+  </section>
+
+  <script>
+    (function() {
+      // ----- FILTER + SLIDESHOW combined -----
+      const items = Array.from(document.querySelectorAll('.gallery-item'));
+      const filterBtns = document.querySelectorAll('.filter-btn');
+      const dotsContainer = document.getElementById('slideDots');
+      const prevArrow = document.getElementById('prevArrow');
+      const nextArrow = document.getElementById('nextArrow');
+      const filterLabel = document.getElementById('currentFilterLabel');
+
+      let currentFilter = 'all';         // 'all', 'tournament', 'stream', 'behind'
+      let visibleIndices = [];           // indices of items matching current filter (in original order)
+      let currentVisibleIdx = 0;         // index inside visibleIndices array
+
+      // ----- helper: recompute visible items based on filter -----
+      function updateVisibleIndices() {
+        visibleIndices = [];
+        items.forEach((item, idx) => {
+          const cat = item.getAttribute('data-category');
+          if (currentFilter === 'all' || cat === currentFilter) {
+            visibleIndices.push(idx);
+          }
+        });
+        // sort just in case (they are already in order)
+        visibleIndices.sort((a,b) => a - b);
+      }
+
+      // ----- show slide at given visibleIndex (0 .. len-1) -----
+      function showSlide(visibleIndex) {
+        if (visibleIndices.length === 0) {
+          // no items – hide all? just in case
+          items.forEach(it => it.classList.remove('active-slide'));
+          return;
+        }
+        // wrap around
+        if (visibleIndex < 0) visibleIndex = visibleIndices.length - 1;
+        if (visibleIndex >= visibleIndices.length) visibleIndex = 0;
+        currentVisibleIdx = visibleIndex;
+
+        const activeOriginalIndex = visibleIndices[currentVisibleIdx];
+
+        // deactivate all, then activate the correct one
+        items.forEach(item => item.classList.remove('active-slide'));
+        items[activeOriginalIndex].classList.add('active-slide');
+
+        // update dots
+        updateDots();
+
+        // update filter label
+        if (filterLabel) {
+          const cat = items[activeOriginalIndex].getAttribute('data-category');
+          let displayCat = cat ? cat.toUpperCase() : 'ALL';
+          if (currentFilter !== 'all') displayCat = currentFilter.toUpperCase();
+          filterLabel.innerText = `📌 ${displayCat} · ${currentVisibleIdx+1}/${visibleIndices.length}`;
+        }
+      }
+
+      // ----- create dots based on visibleIndices -----
+      function updateDots() {
+        if (!dotsContainer) return;
+        dotsContainer.innerHTML = '';
+        if (visibleIndices.length === 0) return;
+
+        for (let i = 0; i < visibleIndices.length; i++) {
+          const dot = document.createElement('span');
+          dot.classList.add('dot');
+          if (i === currentVisibleIdx) dot.classList.add('active-dot');
+          dot.dataset.index = i;   // visible index
+          dot.addEventListener('click', (e) => {
+            const idx = parseInt(e.target.dataset.index);
+            if (!isNaN(idx)) showSlide(idx);
+          });
+          dotsContainer.appendChild(dot);
+        }
+      }
+
+      // ----- filter change function -----
+      function setFilter(filter) {
+        currentFilter = filter;
+
+        // update active class on buttons
+        filterBtns.forEach(btn => {
+          const btnFilter = btn.getAttribute('data-filter');
+          if (btnFilter === filter) btn.classList.add('active');
+          else btn.classList.remove('active');
+        });
+
+        // recalc visible indices
+        updateVisibleIndices();
+
+        // reset currentVisibleIdx to 0 (first of new filter set)
+        // but if currentFilter = all and we have items, show first
+        if (visibleIndices.length > 0) {
+          showSlide(0);
+        } else {
+          // no matches – hide all slides
+          items.forEach(it => it.classList.remove('active-slide'));
+          if (filterLabel) filterLabel.innerText = `📌 ${filter.toUpperCase()} · 0/0`;
+          if (dotsContainer) dotsContainer.innerHTML = '';
+        }
+      }
+
+      // ----- next / prev -----
+      function nextSlide() {
+        if (visibleIndices.length === 0) return;
+        showSlide(currentVisibleIdx + 1);
+      }
+
+      function prevSlide() {
+        if (visibleIndices.length === 0) return;
+        showSlide(currentVisibleIdx - 1);
+      }
+
+      // ----- attach filter click -----
+      filterBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          const filter = btn.getAttribute('data-filter');
+          setFilter(filter);
+        });
+      });
+
+      // ----- attach arrow events -----
+      if (prevArrow) prevArrow.addEventListener('click', (e) => {
+        e.stopPropagation();
+        prevSlide();
+      });
+      if (nextArrow) nextArrow.addEventListener('click', (e) => {
+        e.stopPropagation();
+        nextSlide();
+      });
+
+      // ----- keyboard left/right (optional, but nice) -----
+      window.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowLeft') {
+          prevSlide();
+        } else if (e.key === 'ArrowRight') {
+          nextSlide();
+        }
+      });
+
+      // ----- initialize: filter = 'all' -----
+      setFilter('all');
+
+      // ----- auto slide every 5 sec (silent change) -----
+      let autoInterval = setInterval(() => {
+        nextSlide();
+      }, 5000);
+
+      // pause on hover inside grid
+      const grid = document.querySelector('.gallery-grid');
+      grid.addEventListener('mouseenter', () => clearInterval(autoInterval));
+      grid.addEventListener('mouseleave', () => {
+        autoInterval = setInterval(() => { nextSlide(); }, 5000);
+      });
+    })();
+  </script>
+</body>
+</html>
